@@ -1,168 +1,159 @@
-# Backend Learn
+# Intern Management API
 
-This is a backend project built with TypeScript, Node.js, Express.js, and MongoDB. It demonstrates basic CRUD operations using MongoDB as the database, with Mongoose as the ODM (Object Data Modeling) library.
+A simple **Node.js + Express + TypeORM + MySQL** CRUD API for managing
+intern records.
 
-## Features
+------------------------------------------------------------------------
 
-- **Create**: Add new items to the database.
-- **Read**: Retrieve all items from the database.
-- **Update**: Update existing items in the database.
-- **Delete**: Remove items from the database.
-- **Versioning**: API versioning implemented with `/api/v1`.
+## 🚀 Features
 
-## Prerequisites
+-   Create an intern\
+-   Retrieve all interns\
+-   Retrieve intern by ID\
+-   Update intern\
+-   Delete intern\
+-   Delete all interns\
+-   MySQL database integration\
+-   TypeORM for ORM-based database handling\
+-   Express.js routing architecture
 
-- **Node.js** (v16 or higher)
-- **Yarn** (or npm)
-- **TypeScript** (installed globally or locally in the project)
-- **MongoDB** (local or cloud instance)
+------------------------------------------------------------------------
 
-## Installation
+## 📂 Project Structure
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd backend-learn
-   ```
+    project-root/
+    │── src/
+    │   ├── controllers/
+    │   ├── routes/
+    │   ├── repositories/
+    │   ├── definitions/
+    │   ├── db/
+    │   ├── app.ts
+    │   └── server.ts
+    │── package.json
+    │── tsconfig.json
+    │── README.md
 
-2. Install dependencies:
-   ```bash
-   yarn install
-   ```
+------------------------------------------------------------------------
 
-3.Set up MongoDB:  
-Ensure MongoDB is running locally or provide a connection URI for a cloud instance.
-Update the MongoDB connection string in src/server.ts or src/configs/mongodb.ts.
+## 🛠️ Installation
 
-## Scripts
+### 1. Clone the repo
 
-**Start the development server:**  
-```bash
-yarn dev
-```
-This runs the TypeScript compiler in watch mode and starts the server with nodemon.
-
-**Build the project:**  
-```bash
-tsc
+``` bash
+git clone https://github.com/Seth724/backenddev-mysql/
+cd backenddev-mysql
 ```
 
-**Run the server:**  
-```bash
-node ./out/server.js
+### 2. Install dependencies
+
+``` bash
+npm install
 ```
 
-## API Endpoints
+------------------------------------------------------------------------
 
-### Base URL
+## ⚙️ Environment Variables
+
+Create a `.env` file:
+
+    DB_HOST=localhost
+    DB_PORT=3306
+    DB_USERNAME=root
+    DB_PASSWORD=yourpassword
+    DB_NAME=interns_db
+    PORT=5000
+
+------------------------------------------------------------------------
+
+## 🗄️ Database Setup
+
+Run the following SQL to create the table:
+
+``` sql
+CREATE TABLE interns (
+  Intern_ID INT AUTO_INCREMENT PRIMARY KEY,
+  FirstName VARCHAR(255),
+  LastName VARCHAR(255),
+  Address VARCHAR(255),
+  University VARCHAR(255)
+);
 ```
-http://localhost:9000/api/v1/items
+
+------------------------------------------------------------------------
+
+## ▶️ Running the Server
+
+``` bash
+npm run dev
 ```
 
-### Endpoints
+Server runs at:
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/add-item` | Add a new item |
-| GET | `/get-items` | Retrieve all items |
-| PUT | `/update-item/:id` | Update an item by ID |
-| DELETE | `/delete-item/:id` | Delete an item by ID |
+    http://localhost:5000
 
-### Example Request
+------------------------------------------------------------------------
 
-**Add Item**
+## 📌 API Endpoints (Postman Testing)
 
-```http
-POST /api/v1/items/add-item
-Content-Type: application/json
+### ➤ **Add Intern**
 
+**POST** `/add-intern`\
+Body (JSON):
+
+``` json
 {
-  "name": "Banana"
+  "FirstName": "John",
+  "LastName": "Doe",
+  "Address": "Colombo",
+  "University": "UoM"
 }
 ```
 
-**Response:**
-```json
+### ➤ **Get All Interns**
+
+**GET** `/get-interns`
+
+### ➤ **Get Intern By ID**
+
+**GET** `/get-intern/1`
+
+### ➤ **Update Intern**
+
+**PUT** `/update-intern/1`
+
+``` json
 {
-  "message": "Item added successfully",
-  "result": {
-    "_id": "64f1a2b3c4d5e6f7g8h9i0j1",
-    "id": "uuid-generated-id",
-    "name": "Banana",
-    "__v": 0
-  }
+  "Intern_ID": 1,
+  "FirstName": "Updated",
+  "LastName": "Name",
+  "Address": "Updated Address",
+  "University": "Updated Uni"
 }
 ```
 
-## Project Structure
+### ➤ **Delete Intern**
 
-```
-backend-learn/
-├── src/
-│   ├── configs/
-│   │   └── mongodb.ts       # MongoDB connection configuration
-│   ├── controllers/
-│   │   └── item-controller.ts # CRUD logic
-│   ├── models/
-│   │   └── item-model.ts    # Mongoose schema and model
-│   ├── routes/
-│   │   └── item-routes.ts   # API routes
-│   └── server.ts            # Main server file
-├── out/                     # Compiled JavaScript files
-├── package.json             # Project metadata and scripts
-├── tsconfig.json            # TypeScript configuration
-└── README.md                # Project documentation
-```
+**DELETE** `/delete-intern/1`
 
-## Dependencies
+### ➤ **Delete All Interns**
 
-- **express**: Web framework for Node.js
-- **mongoose**: MongoDB ODM for Node.js
-- **uuid**: Generate unique IDs
-- **nodemon**: Development server that restarts on file changes
-- **TypeScript**: Type-safe JavaScript
+**DELETE** `/delete-interns`
 
-### Dev Dependencies
+------------------------------------------------------------------------
 
-- **@types/express**: Type definitions for Express
-- **@types/node**: Type definitions for Node.js
+## 🧪 Testing with Postman
 
+Import the endpoints manually using the URLs above.
 
-## 📜 Scripts
-
-| Command | Description |
-|---------|-------------|
-| `yarn dev` | Start development server with hot reloading |
-| `yarn run watch-ts` | Watch TypeScript files and compile on changes |
-| `yarn run watch-server` | Watch compiled files and restart server |
-
-### Development Workflow
-
-The `dev` script runs two processes concurrently:
-1. **TypeScript Watcher**: Compiles `.ts` files to `out/` directory
-2. **Nodemon**: Watches compiled files and restarts server on changes
+------------------------------------------------------------------------
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Pull requests are welcome!
 
-## 📝 License
+------------------------------------------------------------------------
 
-This project is licensed under the ISC License.
+## 📜 License
 
-## 🔮 Future Enhancements
-
-- [ ] Add input validation middleware
-- [ ] Implement authentication and authorization
-- [ ] Add unit and integration tests
-- [ ] API documentation with Swagger
-- [ ] Logging implementation
-- [ ] Environment configuration
-- [ ] Docker containerization
-- [ ] Rate limiting and security middleware
-
----
+MIT License
