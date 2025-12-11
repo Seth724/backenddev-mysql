@@ -134,16 +134,21 @@
 
 
 import express from 'express';
-import mongoose from 'mongoose';
+//import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import itemRoutes from './routes/item-routes.js';
+import DbUtil from './utils/db-util.js';
+import DbConfig from './configs/db.js';
+import { error } from 'console';
+import { createConnection  } from 'typeorm';
+
 
 // Load environment variables
 dotenv.config();
 
 const PORT = 9000;
 const app = express();
-const MONGO_URI = process.env.MONGO_URI;
+//const MONGO_URI = process.env.MONGO_URI;
 
 // JSON middleware
 app.use(express.json());
@@ -153,20 +158,6 @@ app.use(express.static('public'));
 
 // Serve the index.html file
 app.get('/', (req, res) => {
-    res.sendFile('src/public/index.html', { root: '.' });
-});
-
-// MongoDB connection
-mongoose
-    .connect(MONGO_URI || '')
-    .then(() => console.log('Connected to MongoDB'))
-    .catch((error) => console.error('Failed to connect to MongoDB:', error));
-
-// Versioning
-app.use('/api/v1/items', itemRoutes);
-
-// Check the server running
-app.get('/', (req, res) => {
     const numberOne = 1;
     const numberTwo = 2;
     const sum = numberOne + numberTwo;
@@ -175,8 +166,54 @@ app.get('/', (req, res) => {
     res.json({ message: `The sum of ${numberOne} and ${numberTwo} is ${sum}` });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+// Health check endpoint
+app.get('/health', (req, res) => {
+    res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
+
+// MongoDB connection
+// mongoose
+//     .connect(MONGO_URI || '')
+//     .then(() => console.log('Connected to MongoDB'))
+//     .catch((error) => console.error('Failed to connect to MongoDB:', error));
+
+// Versioning
+app.use('/api/v1/interns', itemRoutes);
+
+// // init db
+// const DB =new DbUtil({
+//     HOST: DbConfig.DB_HOST,
+//     USER: DbConfig.DB_USER,
+//     PASSWORD: DbConfig.DB_PASSWORD,
+//     DATABASE: DbConfig.DB_DATABASE
+//     });
+
+
+// DB.createConnection().then(()=>{
+//     console.log('Database connected successfully');
+//     app.listen(PORT, () => {
+//     console.log(`Server is running on http://localhost:${PORT}`);
+// });
+// }).catch((error)=>{
+//     console.error('Failed to connect to database:',error);
+// });
+
+//using typeorm
+
+
+
+createConnection()
+  .then(() => {
+    console.log("Database connected successfully");
+
+    app.listen(PORT, () => {
+      console.log(`Server is running on http://localhost:${PORT}`);
+    });
+  })
+  .catch((error: any) => {
+    console.error("Failed to connect to database:", error);
+  });
+
+
 
 export default app;
